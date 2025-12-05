@@ -1,0 +1,209 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=JetBrains+Mono:wght@400;500;600&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 210 20% 98%;
+    --foreground: 220 25% 10%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 220 25% 10%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 220 25% 10%;
+
+    --primary: 217 91% 50%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 215 20% 95%;
+    --secondary-foreground: 220 25% 20%;
+
+    --muted: 215 20% 94%;
+    --muted-foreground: 215 15% 45%;
+
+    --accent: 215 25% 92%;
+    --accent-foreground: 220 25% 15%;
+
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 215 25% 88%;
+    --input: 215 25% 88%;
+    --ring: 217 91% 50%;
+
+    --radius: 0.75rem;
+
+    /* Chart colors */
+    --chart-sora: 217 91% 60%;
+    --chart-compound-1m: 152 69% 45%;
+    --chart-compound-3m: 38 92% 50%;
+    --chart-fed-fund: 0 84% 60%;
+
+    /* Stat card gradients */
+    --stat-blue-from: 217 91% 97%;
+    --stat-blue-to: 217 91% 93%;
+    --stat-blue-border: 217 91% 85%;
+    --stat-blue-text: 217 91% 35%;
+    --stat-blue-heading: 217 91% 45%;
+
+    --stat-green-from: 152 69% 97%;
+    --stat-green-to: 152 69% 93%;
+    --stat-green-border: 152 69% 80%;
+    --stat-green-text: 152 69% 25%;
+    --stat-green-heading: 152 69% 35%;
+
+    --stat-amber-from: 38 92% 97%;
+    --stat-amber-to: 38 92% 92%;
+    --stat-amber-border: 38 92% 75%;
+    --stat-amber-text: 38 92% 25%;
+    --stat-amber-heading: 38 92% 40%;
+
+    --stat-red-from: 0 84% 97%;
+    --stat-red-to: 0 84% 93%;
+    --stat-red-border: 0 84% 85%;
+    --stat-red-text: 0 84% 30%;
+    --stat-red-heading: 0 84% 45%;
+
+    --stat-slate-from: 215 20% 97%;
+    --stat-slate-to: 215 20% 93%;
+    --stat-slate-border: 215 20% 85%;
+
+    --stat-purple-from: 270 60% 97%;
+    --stat-purple-to: 270 60% 93%;
+    --stat-purple-border: 270 60% 80%;
+    --stat-purple-text: 270 60% 30%;
+    --stat-purple-heading: 270 60% 45%;
+
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 240 5.3% 26.1%;
+    --sidebar-primary: 240 5.9% 10%;
+    --sidebar-primary-foreground: 0 0% 98%;
+    --sidebar-accent: 240 4.8% 95.9%;
+    --sidebar-accent-foreground: 240 5.9% 10%;
+    --sidebar-border: 220 13% 91%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+
+  .dark {
+    --background: 220 25% 8%;
+    --foreground: 210 20% 98%;
+
+    --card: 220 25% 12%;
+    --card-foreground: 210 20% 98%;
+
+    --popover: 220 25% 12%;
+    --popover-foreground: 210 20% 98%;
+
+    --primary: 217 91% 60%;
+    --primary-foreground: 220 25% 5%;
+
+    --secondary: 220 20% 18%;
+    --secondary-foreground: 210 20% 95%;
+
+    --muted: 220 20% 18%;
+    --muted-foreground: 215 15% 60%;
+
+    --accent: 220 20% 20%;
+    --accent-foreground: 210 20% 95%;
+
+    --destructive: 0 62% 45%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 220 20% 20%;
+    --input: 220 20% 20%;
+    --ring: 217 91% 60%;
+
+    --sidebar-background: 240 5.9% 10%;
+    --sidebar-foreground: 240 4.8% 95.9%;
+    --sidebar-primary: 224.3 76.3% 48%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 240 3.7% 15.9%;
+    --sidebar-accent-foreground: 240 4.8% 95.9%;
+    --sidebar-border: 240 3.7% 15.9%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    font-family: 'DM Sans', system-ui, sans-serif;
+  }
+
+  .font-mono {
+    font-family: 'JetBrains Mono', monospace;
+  }
+}
+
+@layer utilities {
+  .gradient-bg {
+    background: linear-gradient(135deg, hsl(210 30% 97%) 0%, hsl(215 25% 94%) 100%);
+  }
+
+  .stat-card-blue {
+    background: linear-gradient(135deg, hsl(var(--stat-blue-from)) 0%, hsl(var(--stat-blue-to)) 100%);
+    border-color: hsl(var(--stat-blue-border));
+  }
+
+  .stat-card-green {
+    background: linear-gradient(135deg, hsl(var(--stat-green-from)) 0%, hsl(var(--stat-green-to)) 100%);
+    border-color: hsl(var(--stat-green-border));
+  }
+
+  .stat-card-amber {
+    background: linear-gradient(135deg, hsl(var(--stat-amber-from)) 0%, hsl(var(--stat-amber-to)) 100%);
+    border-color: hsl(var(--stat-amber-border));
+  }
+
+  .stat-card-red {
+    background: linear-gradient(135deg, hsl(var(--stat-red-from)) 0%, hsl(var(--stat-red-to)) 100%);
+    border-color: hsl(var(--stat-red-border));
+  }
+
+  .stat-card-slate {
+    background: linear-gradient(135deg, hsl(var(--stat-slate-from)) 0%, hsl(var(--stat-slate-to)) 100%);
+    border-color: hsl(var(--stat-slate-border));
+  }
+
+  .stat-card-purple {
+    background: linear-gradient(135deg, hsl(var(--stat-purple-from)) 0%, hsl(var(--stat-purple-to)) 100%);
+    border-color: hsl(var(--stat-purple-border));
+  }
+
+  .animate-fade-in {
+    animation: fadeIn 0.3s ease-out;
+  }
+
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .animate-scale-in {
+    animation: scaleIn 0.2s ease-out;
+  }
+
+  @keyframes scaleIn {
+    from {
+      opacity: 0;
+      transform: scale(0.95);
+    }
+    to {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+}
